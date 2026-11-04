@@ -219,12 +219,24 @@
                            (t/translate 30 70)))))
 
     (when (:debug? state)
-      #?(:clj (let [fmt (fn [n] (format "%.2f" (double n)))
+      #?(:clj (let [fmt  (fn [n] (format "%.2f" (double n)))
                     info (str (fmt player-x) ", " (fmt player-y))]
                 (c/render game (-> (text->img @*assets info)
                                    (t/project game-width game-height)
                                    (t/translate 30 140))))
          :cljs nil))
+
+    (when (:debug? state)
+      (c/render game
+                (c/compile game
+                           (-> (e/->entity game
+                                           [0 0 1 0 0 1
+                                            0 1 1 0 1 1])
+                               (t/color [1 0 0.5 1])
+                               (t/project game-width game-height)
+                               (t/camera camera)
+                               (t/translate player-x player-y)
+                               (t/scale player-width player-height)))))
 
     ;; If game-over, render the keys to play, and initially game-over, then the full size ninja
     (when (= lifecycle :game-over)
