@@ -118,7 +118,7 @@
 (defn grab-bonus
   [{:keys [player-x player-y tiled-map tiled-map-entity] :as state}]
   (let [y    (inc (int player-y))
-        x    (int player-x)
+        x    (int (Math/round player-x))
         tile (when (and (pos? x) (< x (:map-width tiled-map))
                         (pos? y) (< y (:map-height tiled-map)))
                (get-in state [:tiled-map :layers "bonus" x y]))]
