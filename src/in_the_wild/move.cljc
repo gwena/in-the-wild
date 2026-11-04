@@ -73,11 +73,6 @@
     (neg? x-velocity) :left
     :else             direction))
 
-(defn touch?
-  [pl-x pl-y object-x object-y]
-  (and (< (abs (- pl-x object-x)) 1)
-       (< (abs (- pl-y object-y)) 1)))
-
 (defn move
   [{:keys [delta-time]}
    {:keys [lifecycle player-x player-y can-jump? started? tiled-map] :as state}]
@@ -145,6 +140,11 @@
                 (update-in [:bonus name] (fnil inc 0))))
           state))
       state)))
+
+(defn touch?
+  [pl-x pl-y object-x object-y]
+  (and (< (abs (- pl-x object-x)) 1)
+       (< (abs (- pl-y object-y)) 1)))
 
 (defn new-sushi [state]
   (let [sushi            (rand-nth (keys sushis))
