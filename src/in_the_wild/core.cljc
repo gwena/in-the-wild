@@ -232,7 +232,7 @@
                            (-> (e/->entity game
                                            [0 0 1 0 0 1
                                             0 1 1 0 1 1])
-                               (t/color [1 0 0.5 1])
+                               (t/color [1 0 0.5 0.5])
                                (t/project game-width game-height)
                                (t/camera camera)
                                (t/translate player-x player-y)
