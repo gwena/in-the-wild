@@ -113,7 +113,10 @@
 
 (def image-id->bonus
   {312 {:name :choco-square :points 5000}
-   364 {:name :gold-star :points 20000}})
+   364 {:name :gold-star :points 20000}
+   416 {:name :kunai :points 40000}
+   468 {:name :daruma :points 50000}
+   520 {:name :torii :points 100000}})
 
 (defn grab-bonus
   [{:keys [player-x player-y tiled-map tiled-map-entity] :as state}]
@@ -123,9 +126,9 @@
                         (pos? y) (< y (:map-height tiled-map)))
                (get-in state [:tiled-map :layers "bonus" x y]))]
     (if tile
-      (let [tile-id       (.indexOf (:tiles tiled-map) tile)
-            image-id      (:image-id tile)
-            bonus         (get image-id->bonus image-id)]
+      (let [tile-id  (.indexOf (:tiles tiled-map) tile)
+            image-id (:image-id tile)
+            bonus    (get image-id->bonus image-id)]
         (if bonus
           (let [{:keys [points name]} bonus]
             (-> state
