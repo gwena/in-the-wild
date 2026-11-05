@@ -14,11 +14,11 @@
 (def min-movement-per-frame -0.9)
 
 (def ninja-modes [:ninja-no-booster :ninja-left-booster :ninja-both-booster :ninja-right-booster])
-(def sushis {:sushi-california-roll {:rarity 0.9 :points 3000}
-             :sushi-futomaki        {:rarity 0.9 :points 1000}
-             :sushi-shrimp-nigiri   {:rarity 0.7 :points 5000}
-             :sushi-tuna-nigiri     {:rarity 0.8 :points 6500}
-             :sushi-salmon-nigiri   {:rarity 0.15 :points 15000}})
+(def sushis {:sushi-california-roll {:rarity 0.9 :points 30}
+             :sushi-futomaki        {:rarity 0.9 :points 10}
+             :sushi-shrimp-nigiri   {:rarity 0.7 :points 50}
+             :sushi-tuna-nigiri     {:rarity 0.8 :points 65}
+             :sushi-salmon-nigiri   {:rarity 0.15 :points 150}})
 
 (defn duration [state]
   (quot (- (helper/now) (:start-time state)) 1000))
@@ -112,11 +112,11 @@
               :can-jump?  (not up?) :started? true}))))
 
 (def image-id->bonus
-  {312 {:name :choco-square :points 5000}
-   364 {:name :gold-star :points 20000}
-   416 {:name :kunai :points 40000}
-   468 {:name :daruma :points 50000}
-   520 {:name :torii :points 100000}})
+  {312 {:name :choco-square :points 50}
+   364 {:name :gold-star :points 200}
+   416 {:name :kunai :points 400}
+   468 {:name :daruma :points 500}
+   520 {:name :torii :points 1000}})
 
 (defn grab-bonus
   [{:keys [player-x player-y tiled-map tiled-map-entity] :as state}]
