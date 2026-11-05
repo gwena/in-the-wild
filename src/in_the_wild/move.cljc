@@ -50,7 +50,7 @@
 (defn check-debug
   [{:keys [pressed-keys debug?] :as state}]
   (if (and debug? (contains? pressed-keys :debug))
-    (assoc state :player-x 267)
+    (assoc state :player-x 267.0)
     state))
 
 (defn get-x-velocity
