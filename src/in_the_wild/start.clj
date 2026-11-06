@@ -1,7 +1,7 @@
 (ns in-the-wild.start
   (:require [in-the-wild.core :as c]
             [play-cljc.gl.core :as pc])
-  (:import  [org.lwjgl.glfw GLFW Callbacks GLFWKeyCallbackI GLFW GLFWCharCallbackI
+  (:import  [org.lwjgl.glfw GLFW Callbacks GLFWKeyCallbackI GLFWCharCallbackI
              GLFWFramebufferSizeCallbackI GLFWWindowCloseCallbackI GLFWScrollCallbackI]
             [org.lwjgl.opengl GL GL33])
   (:gen-class))
@@ -20,18 +20,18 @@
 (defn keycode->keyword [keycode]
   (get keycode-keyword-map keycode))
 
-(defn on-key! [window keycode scancode action mods]
+(defn on-key! [_window keycode _scancode action _mods]
   (when-let [k (keycode->keyword keycode)]
     (condp = action
-      GLFW/GLFW_PRESS (swap! c/*state update :pressed-keys conj k)
+      GLFW/GLFW_PRESS   (swap! c/*state update :pressed-keys conj k)
       GLFW/GLFW_RELEASE (swap! c/*state update :pressed-keys disj k)
       nil)))
 
-(defn on-char! [window codepoint])
+(defn on-char! [_window _codepoint])
 
-(defn on-resize! [window width height])
+(defn on-resize! [_window _width _height])
 
-(defn on-scroll! [window xoffset yoffset])
+(defn on-scroll! [_window _xoffset _yoffset])
 
 (defprotocol Events
   (on-key [this keycode scancode action mods])
@@ -52,31 +52,31 @@
     (on-resize! handle width height))
   (on-scroll [{:keys [handle]} xoffset yoffset]
     (on-scroll! handle xoffset yoffset))
-  (on-tick [this game]
+  (on-tick [_this game]
     (c/tick game)))
 
 (defn listen-for-events [{:keys [handle] :as window}]
   (doto handle
     (GLFW/glfwSetKeyCallback
-      (reify GLFWKeyCallbackI
-        (invoke [this _ keycode scancode action mods]
-          (on-key window keycode scancode action mods))))
+     (reify GLFWKeyCallbackI
+       (invoke [_this _ keycode scancode action mods]
+         (on-key window keycode scancode action mods))))
     (GLFW/glfwSetCharCallback
-      (reify GLFWCharCallbackI
-        (invoke [this _ codepoint]
-          (on-char window codepoint))))
+     (reify GLFWCharCallbackI
+       (invoke [_this _ codepoint]
+         (on-char window codepoint))))
     (GLFW/glfwSetFramebufferSizeCallback
-      (reify GLFWFramebufferSizeCallbackI
-        (invoke [this _ width height]
-          (on-resize window width height))))
+     (reify GLFWFramebufferSizeCallbackI
+       (invoke [_this _ width height]
+         (on-resize window width height))))
     (GLFW/glfwSetScrollCallback
-      (reify GLFWScrollCallbackI
-        (invoke [this _ xoffset yoffset]
-          (on-scroll window xoffset yoffset))))
+     (reify GLFWScrollCallbackI
+       (invoke [_this _ xoffset yoffset]
+         (on-scroll window xoffset yoffset))))
     (GLFW/glfwSetWindowCloseCallback
-      (reify GLFWWindowCloseCallbackI
-        (invoke [this window]
-          (System/exit 0))))))
+     (reify GLFWWindowCloseCallbackI
+       (invoke [_this window]
+         (System/exit 0))))))
 
 (defn ->window []
   (when-not (GLFW/glfwInit)
@@ -115,6 +115,6 @@
     (GLFW/glfwDestroyWindow handle)
     (GLFW/glfwTerminate)))
 
-(defn -main [& args]
+(defn -main [& _args]
   (let [window (->window)]
     (start (pc/->game (:handle window)) window)))
