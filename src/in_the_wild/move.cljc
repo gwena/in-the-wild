@@ -112,8 +112,9 @@
               :can-jump?  (not up?) :started? true}))))
 
 (def image-id->bonus
-  {312 {:name :choco-square :points 50}
-   364 {:name :gold-star :points 200}
+  {260 {:name :sakura :points 10}
+   312 {:name :chocolate :points 50}
+   364 {:name :sensu :points 100}
    416 {:name :kunai :points 400}
    468 {:name :daruma :points 500}
    520 {:name :torii :points 1000}})
